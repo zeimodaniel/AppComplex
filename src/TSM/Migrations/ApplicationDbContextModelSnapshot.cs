@@ -44,6 +44,45 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.ToTable("User", (string)null);
             });
+
+        modelBuilder.Entity("TSM.Models.WorkorderDraft", b =>
+            {
+                b.Property<string>("WorkorderId")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
+
+                b.Property<DateTime>("ExpireDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("ManufacturingDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Material")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Recipe")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<int>("Status")
+                    .HasColumnType("int")
+                    .HasColumnName("status");
+
+                b.HasKey("WorkorderId");
+
+                b.HasIndex("Status");
+
+                b.ToTable("WorkorderDraft", (string)null);
+            });
 #pragma warning restore 612, 618
     }
 }
